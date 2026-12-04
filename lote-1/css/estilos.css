@@ -172,7 +172,7 @@ h2.big .hl{background:var(--yellow);padding:0 .12em;display:inline-block;rotate:
 .photo{position:relative;width:100%;max-width:320px;justify-self:center;rotate:2deg;transition:rotate .6s var(--spring)}
 .photo:hover{rotate:0deg}
 .photo .ph{background:var(--white);padding:14px;clip-path:var(--torn);box-shadow:none}
-.photo img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.photo img{height:auto;aspect-ratio:4/5;object-fit:cover;width:100%}
 .photo .tape.a{top:-10px;left:8%;rotate:-12deg}.photo .tape.b{top:-10px;right:8%;rotate:10deg}
 .photo .scrib{position:absolute;right:-6%;bottom:8%;font-family:var(--hand);font-size:30px;color:var(--white);background:var(--blue);padding:6px 14px;rotate:-6deg;border-radius:6px}
 .about .lead{font-size:clamp(21px,2vw,27px);line-height:1.4;margin:16px 0 26px}

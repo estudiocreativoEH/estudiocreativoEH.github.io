@@ -1,0 +1,56 @@
+/* Visor de casos: formato continuo hacia abajo, como Behance.
+   Cada página define --blue, --yellow, --ink, --paper, --display, --hand y --ease. */
+.visor{margin:0;inset:0;width:100vw;height:100svh;max-width:none;max-height:none;padding:0;border:0;background:var(--ink);color:#fff;overflow:hidden;display:none;flex-direction:column}
+.visor[open]{display:flex;animation:visor-in .55s var(--ease)}
+.visor.closing{animation:visor-out .25s ease-in forwards}
+@keyframes visor-in{from{opacity:0;transform:translateY(6%)}}
+@keyframes visor-out{to{opacity:0;transform:translateY(4%)}}
+.visor::backdrop{background:rgba(0,0,0,.6)}
+
+.visor-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px clamp(14px,3vw,28px);background:var(--paper);color:var(--ink);border-bottom:2.5px solid var(--ink)}
+.visor-id{min-width:0}
+.visor-k{font-family:var(--hand);font-size:20px;line-height:1.1;color:var(--blue)}
+.visor-top h2{font-family:var(--display);font-weight:400;font-size:clamp(20px,2.4vw,30px);line-height:1;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.visor-actions{display:flex;align-items:center;gap:8px;flex:none}
+.visor-count{font-family:var(--display);font-size:18px;padding:0 8px;white-space:nowrap}
+.visor-be{font-weight:700;text-decoration:none;padding:12px 14px;border-radius:999px;transition:background .2s}
+.visor-be:hover{background:rgba(0,0,0,.07)}
+.visor-x{width:46px;height:46px;border-radius:50%;border:2.5px solid var(--ink);background:var(--yellow);color:var(--ink);font-size:18px;cursor:pointer;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.visor-x:hover{transform:rotate(90deg)}
+.visor-bar{position:absolute;left:0;right:0;bottom:-2.5px;height:4px;background:transparent}
+.visor-bar i{display:block;height:100%;width:100%;background:var(--blue);transform-origin:left;transform:scaleX(0)}
+
+.visor-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth}
+.visor-doc{width:min(1400px,100%);margin:0 auto;background:var(--ink)}
+.visor-doc img{display:block;width:100%;height:auto;opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.visor-doc img.in{opacity:1;transform:none}
+.visor-end{padding:clamp(48px,8vh,96px) clamp(20px,4vw,56px);text-align:center;display:grid;justify-items:center;gap:16px;background:var(--paper);color:var(--ink)}
+.visor-end p{max-width:620px;font-size:18px;color:#3b3740}
+.visor-end .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.visor-end .fin{font-family:var(--hand);font-size:30px;color:var(--blue)}
+.visor-end h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(28px,3.4vw,46px);line-height:1}
+html.visor-on{overflow:hidden}
+
+@media (max-width:640px){
+  .visor-be{display:none}
+  .visor-count{font-size:15px;padding:0 4px}
+  .visor-end .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .visor[open],.visor.closing{animation:none}
+  .visor-doc img{opacity:1;transform:none;transition:none}
+  .visor-scroll{scroll-behavior:auto}
+}
+
+/* ventana de manual infinito */
+.reel{position:relative}
+.reel-win{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;height:min(68svh,620px);overflow:hidden;position:relative;background:var(--ink);border:3px solid var(--ink);border-radius:14px}
+.reel-win::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--ink),transparent 10%,transparent 90%,var(--ink));opacity:.55}
+.reel-win:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+.reel-col{display:flex;flex-direction:column;animation:reel-up 60s linear infinite}
+.reel-col img{display:block;width:100%;height:auto}
+.reel:hover .reel-col,.reel.paused .reel-col,.reel-win:focus-visible .reel-col{animation-play-state:paused}
+@keyframes reel-up{to{transform:translateY(-50%)}}
+.reel-pause{position:absolute;right:14px;bottom:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:2.5px solid var(--ink);background:var(--yellow);color:var(--ink);font-weight:800;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.reel-pause:hover{transform:scale(1.08)}
+@media (prefers-reduced-motion:reduce){.reel-col{animation:none}}

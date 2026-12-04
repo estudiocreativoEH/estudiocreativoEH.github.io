@@ -169,7 +169,7 @@ h2.big .hl{background:var(--yellow);padding:0 .12em;display:inline-block;rotate:
 
 /* sobre mí */
 .about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,96px);align-items:center}
-.photo{position:relative;rotate:2deg;transition:rotate .6s var(--spring)}
+.photo{position:relative;width:100%;max-width:320px;justify-self:center;rotate:2deg;transition:rotate .6s var(--spring)}
 .photo:hover{rotate:0deg}
 .photo .ph{background:var(--white);padding:14px;clip-path:var(--torn);box-shadow:none}
 .photo img{aspect-ratio:4/5;object-fit:cover;width:100%}
@@ -223,7 +223,6 @@ footer nav a:hover{background:var(--yellow);color:var(--ink)}
 .can-l span{display:inline-block;background:var(--yellow);color:var(--ink);padding:0 .14em;rotate:-2deg;margin-top:.08em}
 .can-win{height:clamp(220px,34vh,330px);overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
 .can-col{list-style:none;padding:0;margin:0;animation:can-up 20s linear infinite}
-.can-win:hover .can-col{animation-play-state:paused}
 .can-col li{font-family:var(--body);font-weight:600;font-size:clamp(26px,3.4vw,52px);line-height:1.25;padding:.12em 0;letter-spacing:-.02em}
 @keyframes can-up{to{transform:translateY(-100%)}}
 @media (max-width:760px){.can .wrap{grid-template-columns:1fr}}

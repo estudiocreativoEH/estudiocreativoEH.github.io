@@ -23,7 +23,7 @@ jobs:
           mkdir _site
           cp -R lote-1/. _site/
           cp -R lote-2/img/. _site/img/
-          sed -i 's#content="img/compartir.jpg"#content="https://estudiocreativoeh.github.io/.co/img/compartir.jpg"#' _site/index.html
+          sed -i 's#content="img/compartir.jpg"#content="https://estudiocreativoeh.github.io/img/compartir.jpg"#' _site/index.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

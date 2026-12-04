@@ -1,11 +1,9 @@
 /* Portafolio Edwar Hernández · interacciones de la página.
    Los proyectos (CASOS), el visor, el formulario y la ventana del manual viven en js/casos.js. */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-// muro: cada proyecto aparece con su portada y una lámina interior
-const LAM={ 'afrodemocracy':['02',1078,1400], 'cuerpas-que-deciden':['03',1400,788], 'david-sneakers':['03',1400,788], 'gran-molino':['02',1120,1400], 'greensphere':['03',1400,1080], 'herencia-timbiqui':['03',1400,788], 'iliana-daniela':['03',1400,788], 'mila-cakes':['01',1049,1400], 'parlamento-diversidades':['03',1400,1080], 'ploop-digital':['03',1400,788], 'telcobras':['05',1400,788], 'viva-diverclusion':['03',1400,788] };
+// muro: cada proyecto aparece una sola vez, con su portada
 const tile=(c,src,w,h,i)=>`<button type="button" class="tile rv" data-caso="${c.id}" data-k="${c.f}" aria-label="Abrir ${c.t}"><img src="${src}" alt="" width="${w}" height="${h}" loading="${i<8?'eager':'lazy'}" decoding="async"><span class="tag"><b>${c.t}</b><small>${c.n} ${c.n>1?'láminas':'lámina'}</small></span></button>`;
-document.getElementById('wall').innerHTML = CASOS.flatMap((c,i)=>{ const o=CASOS[(i+5)%CASOS.length], l=LAM[o.id];
-  return [tile(c,`img/${c.id}.jpg`,808,632,i*2), tile(o,`img/casos/${o.id}/${l[0]}.jpg`,l[1],l[2],i*2+1)]; }).join('');
+document.getElementById('wall').innerHTML = CASOS.map((c,i)=>tile(c,`img/${c.id}.jpg`,808,632,i)).join('');
 
 const go=()=>{ const on=()=>document.documentElement.classList.add('ready'); requestAnimationFrame(()=>requestAnimationFrame(on)); setTimeout(on,120); };
 (function intro(){

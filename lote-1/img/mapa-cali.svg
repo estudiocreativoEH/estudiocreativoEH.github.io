@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1000" preserveAspectRatio="xMidYMid slice">
+<!-- Cali: composición geométrica inspirada en su trazado (cerros al occidente, río Cali, damero del centro, ejes viales). No es cartografía a escala. -->
+<defs>
+<pattern id="a" width="96" height="72" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><path fill="#1048DC" d="M0 0h96v72H0z"/><path fill="#1D57E6" d="M2 2h20v14H2zM50 20h20v14H50zM26 56h20v14H26zM74 38h20v14H74z"/><path fill="#0C3BB8" d="M26 2h20v14H26zM74 20h20v14H74zM2 38h20v14H2zM50 56h20v14H50z"/><path fill="#2F68EC" d="M74 2h20v14H74zM26 38h20v14H26z"/><path fill="none" stroke="#9DBBFF" stroke-width="1.3" d="M0 0h96M0 18h96M0 36h96M0 54h96M0 0v72M24 0v72M48 0v72M72 0v72"/></pattern>
+<pattern id="b" width="88" height="88" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><path fill="#0C3BB8" d="M0 0h88v88H0z"/><path fill="#1048DC" d="M2 2h18v40H2zM46 2h18v18H46zM24 46h40v18H24zM68 68h18v18H68z"/><path fill="#1D57E6" d="M68 24h18v40H68zM2 68h40v18H2z"/><path fill="none" stroke="#7EA3F7" stroke-width="1.2" d="M0 0h88M0 44h88M24 22h40M0 66h88M0 0v88M22 0v88M44 0v44M66 0v88"/></pattern>
+<pattern id="c" width="64" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(12)"><path fill="#1048DC" d="M0 0h64v48H0z"/><path fill="#0C3BB8" d="M2 2h12v20H2zM34 26h12v20H34z"/><path fill="#2F68EC" d="M50 2h12v20H50zM18 26h12v20H18z"/><path fill="none" stroke="#8FB0FA" stroke-width="1.1" d="M0 0h64M0 24h64M0 0v48M16 0v48M32 0v48M48 0v48"/></pattern>
+</defs>
+<path fill="url(#a)" d="M0 0h880v1000H0z"/>
+<path fill="url(#b)" d="M0 0h880v250C720 300 610 255 500 330S300 375 0 320z"/>
+<path fill="url(#c)" d="M880 290C760 330 640 350 590 450S520 690 560 1000h320z"/>
+<!-- cerros del occidente -->
+<path fill="#0A2F93" d="M0 250C110 300 205 380 190 480S265 640 215 735 205 900 150 1000H0z"/>
+<g fill="none" stroke="#5F86E8" stroke-width="1.2" opacity=".75"><path d="M0 300C80 340 165 405 150 490S222 640 175 730 165 895 108 1000"/><path d="M0 355C60 385 122 435 108 505S175 640 135 725 122 885 66 1000"/><path d="M0 415C40 435 82 470 68 525S128 640 95 715 82 870 24 1000"/><path d="M0 480C45 505 20 560 62 625S40 760 0 825"/></g>
+<!-- ejes viales -->
+<g fill="none" stroke="#DCE7FF" stroke-linecap="round"><path stroke-width="5" d="M470 400C420 480 320 520 290 620S270 840 235 1000"/><path stroke-width="4" d="M880 520C740 560 610 640 520 760S420 910 400 1000"/><path stroke-width="3" d="M190 480 880 130M300 330 720 1000M205 770 880 720M430 0 520 335"/><path stroke-width="1.5" d="M150 255 760 1000M255 575 880 250M560 0 880 430"/></g>
+<!-- río Cali y río Cauca -->
+<path fill="none" stroke="#A9C8FF" stroke-width="15" stroke-linecap="round" d="M-10 215C70 225 105 300 190 310S300 345 375 385 490 365 560 300 690 270 735 200 830 150 895 135"/>
+<path fill="none" stroke="#A9C8FF" stroke-width="24" d="M900 60C825 190 885 300 840 420S885 640 842 760 880 910 858 1010"/>
+<path fill="none" stroke="#A9C8FF" stroke-width="5" d="M30 1010C110 900 180 870 240 790S380 690 420 590 405 450 375 385"/>
+</svg>

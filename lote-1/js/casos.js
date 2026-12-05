@@ -54,7 +54,7 @@ window.CASOS = [
         <div class="visor-id"><p class="visor-k" id="visor-k"></p><h2 id="visor-t"></h2></div>
         <div class="visor-actions">
           <span class="visor-count" id="visor-count" aria-live="polite"></span>
-          <a class="visor-be" id="visor-be" target="_blank" rel="noopener">Behance ↗</a>
+          <a class="visor-be" id="visor-be" target="_blank" rel="noopener">Behance</a>
           <button type="button" class="visor-x" aria-label="Cerrar">✕</button>
         </div>
         <span class="visor-bar" aria-hidden="true"><i id="visor-bar"></i></span>
@@ -90,8 +90,8 @@ window.CASOS = [
     let html = '';
     for (let i=1;i<=caso.n;i++) html += `<img src="${src(caso.id,i)}" alt="${caso.t}, página ${i} de ${caso.n}" ${i>2?'loading="lazy"':''} decoding="async">`;
     html += `<div class="visor-end"><span class="fin">fin del proyecto</span><h3>${caso.t}</h3><p>${caso.d}</p>
-      <div class="row"><a class="btn" href="#cotizar" data-cotizar-visor>Cotizar algo así →</a>
-      <button type="button" class="btn paper o" data-next="${next.id}">Siguiente: ${next.t} ↓</button></div></div>`;
+      <div class="row"><a class="btn" href="#cotizar" data-cotizar-visor>Cotizar algo así</a>
+      <button type="button" class="btn paper o" data-next="${next.id}">Siguiente: ${next.t}</button></div></div>`;
     doc.innerHTML = html;
     if (io) io.disconnect();
     io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {root:scroller, rootMargin:'0px 0px -8% 0px'});

@@ -53,8 +53,7 @@ img{display:block;max-width:100%} a{color:inherit}
 .ready .hero .lead,.ready .hero .actions{opacity:1;transform:none}
 
 .collage{position:relative;aspect-ratio:1/1.08;width:100%}
-.collage .paper{position:absolute;inset:6% 4% 4% 10%;background:var(--blue);clip-path:var(--torn);
-  background-image:conic-gradient(rgba(255,255,255,.14) 25%,transparent 0 50%,rgba(255,255,255,.14) 0 75%,transparent 0);background-size:34px 34px;
+.collage .paper{position:absolute;inset:6% 4% 4% 10%;background:var(--blue) url(../img/mapa-cali.svg) center/cover no-repeat;clip-path:var(--torn);
   transform:scale(.85) rotate(-4deg);opacity:0;transition:transform 1s var(--spring),opacity .5s}
 .ready .collage .paper{transform:rotate(2deg);opacity:1}
 .collage .zig{position:absolute;left:0;bottom:12%;width:46%;height:70px;background:var(--yellow);
